@@ -45,7 +45,7 @@ Example usage is wired in `app/public/index.php` and a sample class exists at `a
 
 NGINX will now serve files in the app/public folder.
 
-Go to [http://localhost/hello.php](http://localhost/hello.php). You should see a hello world message.
+Go to [http://localhost/](http://localhost/). You should see the main page.
 
 ### PHPMyAdmin
 

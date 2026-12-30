@@ -1,19 +1,23 @@
 :root {
     /* Primary colors */
     --primary-color: #278134;
+    --text-color: #FFFFFF;
+    --link-color: #FFFFFF;
 }
 
 /* ========== Footer ========== */
 .footer-footer{
     background: var(--primary-color);
 
-    color: white;
+    color: var(--text-color);
 
-    padding: 60px 2rem 20px;
+    bottom: 0;
+
+    padding: 60px 0 20px;
 
     margin-top: 80px;
 
-    font-family: Roboto;
+    font-family: 'Inter', sans-serif;
 }
 
 .footer-container{
@@ -63,18 +67,18 @@
 
     margin-top: -8px;
     margin-bottom: 12px;
+}
 
-    color: white;
+.footer-logo span{
+    color: var(--text-color);
 }
 
 .footer-heading {
-    font-family: Roboto;
+    font-family: 'Inter', sans-serif;
     font-size: 18px;
     font-weight: 600;
 
     margin-bottom: 16px;
-
-    color: White;
 }
 
 .footer-info,
@@ -87,16 +91,12 @@
 
     margin-bottom: 12px;
 
-    font-family: Roboto;
+    font-family: 'Inter', sans-serif;
     font-size: 14px;
-
-    color: rgba(255, 255, 255, 0.9);
 }
 
 .footer-info i,
 .footer-contact i {
-    color: white;
-
     font-size: 16px;
 }
 
@@ -113,23 +113,25 @@
 }
 
 .footer-links a {
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--link-color);
 
     text-decoration: none;
 
     font-size: 14px;
-    font-family: Roboto;
+    font-family: 'Inter', sans-serif;
 
     transition: color 0.3s;
 }
 
 .footer-links a:hover {
-    color: white;
+    color: var(--link-color);
 
     text-decoration: underline;
 }
 
 .social-links {
+    color: var(--link-color);
+
     display: flex;
 
     gap: 12px;
@@ -148,9 +150,9 @@
 
     border-radius: 50%;
 
+    color: var(--link-color);
+
     background: rgba(255, 255, 255, 0.1);
-  
-    color: white;
 
     font-size: 18px;
 
@@ -160,6 +162,8 @@
 }
 
 .social-links a:hover {
+    color: var(--link-color);
+    
     background: rgba(255, 255, 255, 0.3);
 
     transform: translateY(-2px);
@@ -175,9 +179,7 @@
 
 .footer-bottom p {
     font-size: 14px;
-    font-family: Roboto;
-
-    color: rgba(255, 255, 255, 0.7);
+    font-family: 'Inter', sans-serif;
 
     margin: 0;
 }

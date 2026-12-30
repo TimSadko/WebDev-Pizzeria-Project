@@ -1,6 +1,8 @@
 :root {
     /* Primary colors */
     --primary-color: #278134;
+    --text-color: #FFFFFF;
+    --hover_link-text: #14471C;
 }
 
 /* ========== Header ========== */
@@ -43,7 +45,7 @@
     font-size: 26px;
     font-weight: 700;
 
-    color: white;
+    color: var(--text-color);
 
     text-decoration: none;
 
@@ -64,10 +66,10 @@
 }
 
 .header-links-container a{
-    color: white;
+    color: var(--text-color);
 
-    font-family: 'Playfair', serif;
-    font-size: 20px;
+    font-family: 'Inter', sans-serif !important;
+    font-size: 17px;
     font-weight: 500;
 
     text-decoration: none;
@@ -81,28 +83,52 @@
     align-items: center;
 }
 
-.header-cart{
-    font-family: 'Playfair', serif;
-    font-size: 26px;
-    font-weight: 700;
+.header-cart {
+    display: inline-flex;
+    align-items: center;
 
-    color: white;
+    color: var(--text-color);
+
+    font-size: 22px;
+
+    margin-right: 24px;
+    margin-left: 15px;
 
     text-decoration: none;
 
-    margin-right: 24px;
+    gap: 6px;
+
+    transition: color 0.15s ease;
 }
 
-.header-btn-login{
-    font-family: Roboto;
-    font-size: 20px;
+.header-cart:hover {
+    color: var(--hover_link-text); 
+}
+
+.header-cart-number {
+    color: var(--text-color);
+
+    font-family: 'Inter', sans-serif;
     font-weight: 600;
+    font-size: 19px;
+
+    transition: color 0.15s ease;
+}
+
+.header-cart-number:hover {
+    color: var(--hover_link-text); 
+}
+ 
+.header-btn-login{
+    font-family: 'Inter', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
 
     color: var(--primary-color);
 
     text-decoration: none;
 
-    background-color: white;
+    background-color: var(--text-color);;
 
     padding-left: 18px;
     padding-right: 18px;

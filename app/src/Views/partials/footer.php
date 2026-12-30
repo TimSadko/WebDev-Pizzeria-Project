@@ -49,10 +49,10 @@
                     <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
                 </div>
             </div>  
-        </div>
+        </div>        
+    </div>
 
-        <div class="footer-bottom">
-            <p>&copy; 2026 The Big Pizza. All rights reserved.</p>
-        </div>
+    <div class="footer-bottom">
+        <p>&copy; 2026 The Big Pizza. All rights reserved.</p>
     </div>
 </footer>

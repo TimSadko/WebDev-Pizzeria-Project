@@ -52,4 +52,12 @@ class Sessions{
     public static function isSetUser() : bool{
         return isset($_SESSION['user_id']);
     }
+
+    public static function addTempError(string $error_message){
+        Sessions::set('temp_error', $error_message);
+    }
+
+    public static function popTempError() : ?string{
+        return Sessions::pop('temp_error');
+    }
 }
