@@ -2,7 +2,7 @@
 
 namespace App\Other;
 
-use App\Models\User;
+use App\Model\User;
 
 class Sessions{
     public static function get(string $key)
@@ -30,7 +30,7 @@ class Sessions{
     }
 
     public static function setUser(User $user){
-        $_SESSION['user_id'] = $user->user_id;
+        $_SESSION['user_id'] = $user->id;
         $_SESSION['user_name'] = $user->name;
         $_SESSION['user_email'] = $user->email;
         $_SESSION['user_role'] = $user->role;
@@ -41,7 +41,7 @@ class Sessions{
         
         $user = new User;
 
-        $user->user_id = $_SESSION['user_id'];
+        $user->id = $_SESSION['user_id'];
         $user->name = $_SESSION['user_name'];
         $user->email = $_SESSION['user_email'];
         $user->role = $_SESSION['user_role'];

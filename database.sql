@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: mysql
--- Generation Time: Mar 31, 2026 at 07:19 PM
+-- Generation Time: Dec 30, 2026 at 04:33 PM
 -- Server version: 12.1.2-MariaDB-ubu2404
 -- PHP Version: 8.3.30
 
@@ -18,22 +18,21 @@ SET time_zone = "+00:00";
 /*!40101 SET NAMES utf8mb4 */;
 
 --
--- Database: `main-db`
+-- Database: `developmentdb`
 --
 
 -- --------------------------------------------------------
 
 --
--- Table structure for table `User`
+-- Table structure for table `users`
 --
 
-CREATE TABLE `User` (
-  `user_id` int(16) NOT NULL,
+CREATE TABLE `users` (
+  `id` int(11) NOT NULL,
   `email` varchar(255) NOT NULL,
   `password` varchar(255) NOT NULL,
-  `name` varchar(255) NOT NULL,
-  `role` bit(4) DEFAULT NULL,
-  `profile_picture` varchar(255) DEFAULT NULL,
+  `name` varchar(64) NOT NULL,
+  `role` enum('customer','employee','admin') NOT NULL DEFAULT 'customer',
   `registered_at` datetime DEFAULT current_timestamp()
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_uca1400_ai_ci;
 
@@ -42,10 +41,21 @@ CREATE TABLE `User` (
 --
 
 --
--- Indexes for table `User`
+-- Indexes for table `users`
 --
-ALTER TABLE `User`
+ALTER TABLE `users`
+  ADD PRIMARY KEY (`id`),
   ADD UNIQUE KEY `email` (`email`);
+
+--
+-- AUTO_INCREMENT for dumped tables
+--
+
+--
+-- AUTO_INCREMENT for table `users`
+--
+ALTER TABLE `users`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

@@ -1,9 +1,9 @@
 <?php
 
-namespace App\Services;
+namespace App\Service;
 
 use App\Other\Sessions;
-use App\Repositories\UserRepository;
+use App\Repository\UserRepository;
 use Exception;
 
 class HomeService{

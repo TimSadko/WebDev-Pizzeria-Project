@@ -1,11 +1,11 @@
 <?php
 
-namespace App\Controllers;
+namespace App\Controller;
 
-use App\Models\Exceptions\LoginException;
+use App\Exception\LoginException;
 use App\Other\Sessions;
-use App\Services\HomeService;
-use App\Services\UserService;
+use App\Service\HomeService;
+use App\Service\UserService;
 use Exception;
 
 class HomeController

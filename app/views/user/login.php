@@ -5,14 +5,14 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <?php require '/app/src/Views/partials/head-main.php';?>
+        <?php require '/app/views/partials/head-main.php';?>
 
         <title>Home</title>
 
         <link rel="stylesheet" href="/css/user.css">
     </head>
     <body>
-        <?php require '/app/src/Views/partials/header.php';?>
+        <?php require '/app/views/partials/header.php';?>
 
         <main class="login-main">
             <? if(isset($error_message)): ?>
@@ -40,6 +40,6 @@
             </div>
         </main>
 
-        <?php require '/app/src/Views/partials/footer.php';?>
+        <?php require '/app/views/partials/footer.php';?>
     </body>
 </html>
