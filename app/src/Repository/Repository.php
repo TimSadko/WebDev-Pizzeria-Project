@@ -1,6 +1,7 @@
 <?php
 namespace App\Repository;
 
+use App\Config\DBConfig;
 use PDO;
 
 class Repository
@@ -9,8 +10,7 @@ class Repository
 
     public function __construct()
     {
-        $connectionString = 'mysql:host=' . $_ENV['DB_HOST'] . ';dbname=' . $_ENV['DB_NAME'] . ';charset=utf8mb4';
-        $this->connection = new PDO($connectionString, $_ENV['DB_USER'], $_ENV['DB_PASS']);
+        $this->connection = new PDO(DBConfig::connString(), DBConfig::user(), DBConfig::password());
         $this->connection->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     }
 

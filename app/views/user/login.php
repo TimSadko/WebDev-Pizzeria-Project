@@ -9,7 +9,7 @@
 
         <title>Home</title>
 
-        <link rel="stylesheet" href="/css/user.css">
+        <link rel="stylesheet" href="/assets/css/user.css">
     </head>
     <body>
         <?php require '/app/views/partials/header.php';?>
@@ -25,11 +25,11 @@
                 <form method="post" action="/login">
                     <div class="login-input-container">
                         <label for="email">Email</label>
-                        <input class="main-input" type="email" name="email">
+                        <input class="main-input" type="email" id="email" autocomplete="email">
                     </div>
                     <div class="login-input-container">
                         <label for="password">Password</label>
-                        <input class="main-input" type="password" name="password">
+                        <input class="main-input" type="password" id="password" autocomplete="current-password">
                     </div>
                     
                     <button class="main-btn" type="submit">Login</button>

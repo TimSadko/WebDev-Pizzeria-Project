@@ -21,14 +21,14 @@ class HomeController
 
     public function index()
     {
-        require __DIR__ . '/../Views/home.php';
+        require __DIR__ . '/../../views/home.php';
     }
 
     public function login()
     {
         $error_message = Sessions::popTempError();
 
-        require __DIR__ . '/../Views/user/login.php';
+        require __DIR__ . '/../../views/user/login.php';
     }
 
     public function loginUser(){
@@ -38,7 +38,7 @@ class HomeController
 
             $this->logUserIn($_POST['email'], $_POST['password']);
             
-            require __DIR__ . '/../Views/home.php'; 
+            require __DIR__ . '/../../views/home.php'; 
             return;
         }
         catch(LoginException $ex){
