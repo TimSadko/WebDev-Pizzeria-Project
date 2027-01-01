@@ -1,3 +1,9 @@
+<?
+
+use App\Other\Sessions;
+
+?>
+
 <nav class="header-nav">
     <div class="header-container">
         <a class="header-logo" href="/">BigPizza</a>
@@ -14,8 +20,8 @@
         </ul>
 
         <div class="header-user-section">
-            <? if(isset($vie_model->user)): ?>
-                
+            <? if(Sessions::isUserSet()): ?>
+                <span><?= htmlspecialchars(Sessions::getUser()->name, ENT_QUOTES, 'UTF-8') ?></span>
             <? else: ?>
                 <a href="/login" class="header-btn-login">Login</a>
             <? endif; ?>

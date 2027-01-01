@@ -25,11 +25,31 @@
 
 body{
     margin: 0;
+
     background-color: var(--main-background);
 }
 
 .alert_box{
     display: block;
+
+    background-color: #F0C7C0;
+
+    color: #9E2A1C;
+
+    border: 1px solid #C23B22;
+    border-radius: 8px;
+
+    padding: 12px 16px;
+
+    margin-top: 10px;
+    margin-bottom: 10px;
+
+    font-size: 0.925rem;
+    line-height: 1.45;
+}
+
+.alert_box div:not(:first-child){
+    margin-top: 6px;
 }
 
 .main-input{

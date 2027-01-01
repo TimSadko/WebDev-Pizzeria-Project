@@ -32,32 +32,51 @@ class Sessions{
     public static function setUser(User $user){
         $_SESSION['user_id'] = $user->id;
         $_SESSION['user_name'] = $user->name;
-        $_SESSION['user_email'] = $user->email;
-        $_SESSION['user_role'] = $user->role;
     }
 
     public static function getUser() : ?User{
-        if(!isset($_SESSION['user_id'])) return null;
+        if(empty($_SESSION['user_id'])) return null;
         
         $user = new User;
 
         $user->id = $_SESSION['user_id'];
         $user->name = $_SESSION['user_name'];
-        $user->email = $_SESSION['user_email'];
-        $user->role = $_SESSION['user_role'];
 
         return $user;
     }
 
-    public static function isSetUser() : bool{
-        return isset($_SESSION['user_id']);
+    public static function isUserSet() : bool{
+        return !empty($_SESSION['user_id']);
     }
 
-    public static function addTempError(string $error_message){
+    public static function addTempError(string $error_message, $error_data){
         Sessions::set('temp_error', $error_message);
+        Sessions::set('temp_error_data', $error_data);
     }
 
     public static function popTempError() : ?string{
         return Sessions::pop('temp_error');
+    }
+
+    public static function popTempData() : ?array{
+        return Sessions::pop('temp_error_data');
+    }
+
+    public static function getCsrfToken(): string
+    {
+        if (empty($_SESSION['csrf_token'])) {
+            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+        }
+
+        return $_SESSION['csrf_token'];
+    }
+
+    public static function verifyCsrfToken(?string $token): bool
+    {
+        if (empty($_SESSION['csrf_token']) || !is_string($token)) {
+            return false;
+        }
+
+        return hash_equals($_SESSION['csrf_token'], $token);
     }
 }

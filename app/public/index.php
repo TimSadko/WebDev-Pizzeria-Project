@@ -19,6 +19,8 @@ $dispatcher = FastRoute\simpleDispatcher(function (RouteCollector $r) {
     // Login/Register
     $r->addRoute('GET', '/login', [HomeController::class, 'login']);
     $r->addRoute('POST', '/login', [HomeController::class, 'loginUser']);
+    $r->addRoute('GET', '/register', [HomeController::class, 'register']);
+    $r->addRoute('POST', '/register', [HomeController::class, 'registerUser']);
 });
 
 // Fetch method and URI from Server

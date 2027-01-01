@@ -3,6 +3,7 @@
 namespace App\Controller;
 
 use App\Exception\LoginException;
+use App\Exception\ValidationException;
 use App\Other\Sessions;
 use App\Service\HomeService;
 use App\Service\UserService;
@@ -21,97 +22,71 @@ class HomeController
 
     public function index()
     {
+        $error = Sessions::popTempError();
+        $error_data = Sessions::popTempData();
+
         require __DIR__ . '/../../views/home.php';
+        exit;
     }
 
     public function login()
     {
-        $error_message = Sessions::popTempError();
+        $error = Sessions::popTempError();
+        $error_data = Sessions::popTempData();
 
-        require __DIR__ . '/../../views/user/login.php';
+        if(Sessions::isUserSet()){
+            header('Location: /');
+            exit;
+        }
+        else{
+            require __DIR__ . '/../../views/user/login.php';
+        }
     }
 
     public function loginUser(){
-        try{
-            $this->verifyPassword($_POST['password']);
-            $this->verifyEmail($_POST['email']);
+        if (!Sessions::verifyCsrfToken($_POST['csrf_token'] ?? null)) {
+            $this->accessRestricted();       
+        }
 
-            $this->logUserIn($_POST['email'], $_POST['password']);
+        try{
+            $this->user_service->loginUser($_POST['email'] ?? '', $_POST['password'] ?? '');
             
-            require __DIR__ . '/../../views/home.php'; 
-            return;
+            header('Location: /');
+            exit;
+        }
+        catch(ValidationException $ex){
+            Sessions::addTempError($ex->getMessage(), $ex->getErrors());
         }
         catch(LoginException $ex){
-            Sessions::addTempError($ex->getMessage());
+            Sessions::addTempError($ex->getMessage(), $ex->getData());
         }
         catch(Exception $ex){
-            Sessions::addTempError("Something went wrong, try again later.");
+            Sessions::addTempError("Something went wrong, try again later." . $ex->getMessage(), null);
         }
 
-        header("Location: /login");
+        header('Location: /login');
+        exit;
     }
 
-    /**
-     * Verifies password. If the password is bad, throws LoginException. If it is ok, returns void.
-     * @param mixed $password
-     * @throws LoginException 
-     * @return void
-     */
-    private function verifyPassword(?string $password){
-        $exit_code = $this->user_service->isPasswordValid($password);
+    public function register()
+    {
+        $error = Sessions::popTempError();
+        $error_data = Sessions::popTempData();
 
-        if($exit_code != 0){
-            
-            switch($exit_code){
-                case 1: 
-                    throw new LoginException("Password is empty. Enter a valid password.");
-                case 2: 
-                    throw new LoginException("Password too short. Minimum password length is 8 characters.");
-                case 3: 
-                    throw new LoginException("Password too long. Maximum password length is 256 characters.");
-            }
-        }
+        require __DIR__ . '/../../views/user/register.php';
     }
 
-    /**
-     * Verifies email. If the email is bad, throws LoginException. If it is ok, returns void.
-     * @param mixed $email
-     * @throws LoginException 
-     * @return void
-     */
-    private function verifyEmail(?string $email){
-        $exit_code = $this->user_service->isEmailValid($email);
-
-        if($exit_code != 0){
-            switch($exit_code){
-                case 1: 
-                    throw new LoginException("Email is empty. Enter a valid email.");
-                case 2: 
-                    throw new LoginException("Email is invalid. Enter a valid email.");
-            }
-        }
+    public function registerUser()
+    {
+        require __DIR__ . '/../../views/user/register.php';
     }
 
-    /**
-     * logs user in. If login fails, throws LoginException. If it was succesfull, returns void.
-     * @param mixed $email
-     * @param mixed $password
-     * @throws LoginException 
-     * @return void
-     */
-    private function logUserIn(?string $email, ?string $password){
-        $exit_code = $this->user_service->loginUser($email, $password);
+    public function accessRestricted()
+    {
+        http_response_code(403);
 
-        if($exit_code != 0){
-            switch($exit_code){
-                case 1: 
-                    throw new LoginException("Email is empty. Enter a valid email.");
-                case 2: 
-                    throw new LoginException("Password is empty. Enter a valid password.");
-                case 3: 
-                case 4: 
-                    throw new LoginException("Wrong password. Check if the password is correct.");
-            }
-        }
+        require __DIR__ . '/../../views/errors/access-restricted.php';
+
+        exit;
     }
 }
